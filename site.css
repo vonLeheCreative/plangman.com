@@ -1,0 +1,268 @@
+@font-face {
+  font-family: "Josefin Sans";
+  font-style: normal;
+  font-weight: 100 700;
+  font-display: swap;
+  src: url("assets/josefin-sans-100-700.woff2") format("woff2");
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: #000;
+}
+
+body {
+  margin: 0;
+  background: #000;
+  color: #969696;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", Arial, sans-serif;
+  font-size: 18px;
+  line-height: 1.65;
+}
+
+a {
+  color: #f0f0f0;
+  text-decoration: underline;
+  text-underline-offset: 0.12em;
+}
+
+a:hover,
+a:focus-visible {
+  color: #00dd00;
+}
+
+.site-header {
+  width: min(100% - 36px, 960px);
+  margin: 0 auto;
+  padding: 72px 0 0;
+}
+
+.brand,
+.brand img {
+  display: block;
+  width: 100%;
+}
+
+.brand img {
+  height: auto;
+}
+
+.content {
+  width: min(100% - 36px, 620px);
+  margin: 20px auto 0;
+  padding-bottom: 48px;
+}
+
+.content h1 {
+  margin: 20px 0 30px;
+  color: #969696;
+  font-family: "Josefin Sans", sans-serif;
+  font-size: 48px;
+  font-weight: 400;
+  line-height: 1.2;
+  text-align: center;
+}
+
+.content h2 {
+  margin: 1.5em 0 0.6em;
+  color: #969696;
+  font-family: "Josefin Sans", sans-serif;
+  font-size: 32px;
+  font-weight: 400;
+  line-height: 1.25;
+}
+
+.content h3,
+.content h4 {
+  margin: 1.6em 0 0.6em;
+  color: #969696;
+  font-family: "Josefin Sans", sans-serif;
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 1.3;
+}
+
+.content p {
+  margin: 0 0 1.45em;
+}
+
+.content li {
+  margin: 0 0 0.45em;
+}
+
+.content figure {
+  margin: 1.5em 0;
+}
+
+.content figure img,
+.content > img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  margin-right: auto;
+  margin-left: auto;
+}
+
+.content figcaption {
+  margin-top: 0.55em;
+  font-size: 0.9em;
+  font-style: italic;
+  text-align: center;
+}
+
+.content pre {
+  max-width: 100%;
+  overflow-x: auto;
+  padding: 0.8em;
+  border: 1px solid #444;
+  color: #c4c4c4;
+  font: 0.9em/1.5 Consolas, "Courier New", monospace;
+  white-space: pre;
+}
+
+.content code {
+  font-family: Consolas, "Courier New", monospace;
+}
+
+.spoiler {
+  color: #000;
+}
+
+.content table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88em;
+  line-height: 1.45;
+}
+
+.content th,
+.content td {
+  padding: 0.4em 0.55em;
+  border: 1px solid #555;
+  text-align: left;
+  vertical-align: top;
+}
+
+.content th {
+  color: #d0d0d0;
+}
+
+.buttons {
+  display: grid;
+  gap: 28px;
+  margin: 0 0 58px;
+}
+
+.button {
+  display: flex;
+  min-height: 110px;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #f0f0f0;
+  border-radius: 4px;
+  color: #f0f0f0;
+  font-size: 30px;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+}
+
+.button:hover,
+.button:focus-visible {
+  border: 2px solid #00dd00;
+  background-color: #00dd00;
+  color: #000;
+}
+
+.video-embed {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+}
+
+.video-embed.ratio-4-3 {
+  aspect-ratio: 4 / 3;
+}
+
+.home .video-embed {
+  width: min(calc(100vw - 36px), 1000px);
+  margin: -20px 0 0 50%;
+  transform: translateX(-50%);
+}
+
+.video-embed iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 30px;
+}
+
+.gallery figure {
+  margin: 0;
+}
+
+.gallery img {
+  width: 100%;
+}
+
+.home .gallery + .buttons {
+  margin-top: 36px;
+}
+
+.page-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6em 1.6em;
+  width: min(100% - 36px, 620px);
+  margin: 0 auto;
+  padding: 0 0 40px;
+  font-size: 0.85em;
+}
+
+@media (max-width: 600px) {
+  body {
+    font-size: 17px;
+  }
+
+  .site-header {
+    padding-top: 38px;
+    padding-bottom: 24px;
+  }
+
+  .content {
+    margin-top: 12px;
+  }
+
+  .content h1 {
+    font-size: 34px;
+  }
+
+  .content h2 {
+    font-size: 28px;
+  }
+
+  .content h3,
+  .content h4 {
+    font-size: 22px;
+  }
+
+  .button {
+    min-height: 86px;
+    font-size: 24px;
+  }
+
+  .gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+}

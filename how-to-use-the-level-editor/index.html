@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How to Use the Level Editor – Plangman</title>
+  <link rel="icon" type="image/png" sizes="128x128" href="../assets/favicon.png">
+  <link rel="apple-touch-icon" href="../assets/favicon.png">
+  <link rel="stylesheet" href="../site.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="../" aria-label="Home">
+      <img src="../assets/itchioheader4.png" alt="Plangman: the hangman platformer">
+    </a>
+  </header>
+  <main class="content">
+
+<h1>How to Use the Level Editor</h1>
+
+<p>If you’ve ever wished you were a level designer at an obscure 1980s game company, the Plangman Level Editor is for you.</p>
+
+<figure><img src="../assets/elijahs-custom-level1.png" alt="A glitchy custom level" width="1024" height="793"><figcaption><em>Now you can create your own crazy, glitch-filled levels.</em></figcaption></figure>
+
+<p>So put on your time-traveler’s cap, and let’s take a journey back to the days before tile editors, drag-and-drop, and WYSIWYG.</p>
+
+<h3>Where is it?</h3>
+
+<p>To launch the Level Editor, begin at the Main Menu. Press <strong>E</strong> to go to the Extras Menu, and then press <strong>E</strong> to open the Level Editor. You’ll see something that looks like this:</p>
+
+<figure><a href="../assets/level-editor-screenshot.png"><img src="../assets/level-editor-screenshot.png" alt="A screenshot of the Plangman Level Editor." width="1024" height="768"></a><figcaption><em>The Level Editor in all its glory</em></figcaption></figure>
+
+<p>Although this screen might look overwhelmingly confusing, hopefully it will make more sense if we break it down one piece at a time.</p>
+
+<p><strong>Note</strong>: If you’re using an UHD 4k+ monitor and the UI of the Level Editor (and the Challenge a Friend dialog) is unreadably tiny, relaunch the game while holding down Alt/Option and pick a lower fullscreen resolution (such as 1920 x 1080). The Level Editor and Challenge a Friend features use the legacy Unity UI system, which doesn’t adaptively scale when run at different resolutions. This means that the higher the resolution becomes, the smaller the Level Editor UI will be.</p>
+
+<h3>Words or Story</h3>
+
+<p>At the top of the Level Editor is a textbox containing either:</p>
+
+<ul>
+<li>A list of words or phrases to be guessed, each on its own line, OR</li>
+
+<li>A story, with each level’s bit of story on its own line, and the words to be guessed surrounded by [square brackets]</li>
+</ul>
+
+<p>This is where you define the words the player will attempt to guess when they play your levels. To add, remove, or change the words, simply edit the text in this box.</p>
+
+<p>For example, you can enter a list of words:</p>
+
+<pre><code>time
+fell
+love</code></pre>
+
+<p>You can also create your own Plangman story by surrounding the words to be guessed in [square brackets]. For example:</p>
+
+<pre><code>Once upon a [time]...
+I [fell] in [love].</code></pre>
+
+<p><strong>Advanced Tip</strong>: You can include line breaks in a particular bit of story text using \n. For example, the following will span multiple lines when printed in-game:</p>
+
+<pre><code>This is the [first] line.\n\nThis is [another] line. </code></pre>
+
+<p><strong>Advanced Tip</strong>: You can also prompt the player to input the word to be guessed by placing the following comment command in the “Words or Story” textbox. (This is how Challenge a Friend works behind the scenes.)</p>
+
+<pre><code>//![PROMPT_FOR_WORDS]</code></pre>
+
+<h3>Levels</h3>
+
+<p>This section may look like gibberish at first, but it’s actually pretty simple. Each symbol that you type in this text box represents a game element.</p>
+
+<p>For example:</p>
+
+<ul>
+<li><strong>@</strong> represents Plangman’s starting location</li>
+
+<li><strong>%</strong> represents an undroppable block</li>
+
+<li><strong>L</strong> represents a letter block</li>
+
+<li><strong>*</strong> represents a clue key</li>
+
+<li>and so on</li>
+</ul>
+
+<p>Using just the symbols explained above, we can now create our own simple level. Here’s what that might look like:</p>
+
+<pre><code><code>      @
+  *   %
+  LLLL LLLL
+
+%%%%%%%%%%%%%</code></code></pre>
+
+<p>This represents Plangman (<strong>@</strong>) standing on an undroppable block (<strong>%</strong>) with four letter blocks (<strong>L</strong>) on each side, a clue key (<strong>*</strong>) over the leftmost letter, and a row of undroppable blocks (<strong>%</strong>) underneath.</p>
+
+<p>Using text like this is a simple way to define the structure of a level, and is actually how the “real” levels in Plangman are defined behind the scenes.</p>
+
+<p>Here’s a list of symbols you can use when defining your own level. (Note that the symbols have changed as of v2.6.0 and are now case-sensitive.)</p>
+
+<figure><table><thead><tr><th>Symbol</th><th>Meaning</th><th>Comment</th></tr></thead><tbody><tr><td>//</td><td>Comment</td><td>Lines that start with // are ignored and don’t affect the level (except for comment commands…see below).</td></tr><tr><td>~</td><td>Level separator</td><td>Tildes are used to separate one level from another.</td></tr><tr><td>@</td><td>Plangman</td><td>This defines where Plangman starts the level.</td></tr><tr><td>L</td><td>Letter</td><td>This is a letter that can be right or wrong.</td></tr><tr><td>R</td><td>Right letter</td><td></td></tr><tr><td>W</td><td>Wrong letter</td><td></td></tr><tr><td>l</td><td>Part of right letter group #1</td><td>See explanation below.</td></tr><tr><td>r</td><td>Part of right letter group #2</td><td>See explanation below.</td></tr><tr><td>%</td><td>Undroppable block</td><td></td></tr><tr><td>=</td><td>Fake undroppable block</td><td></td></tr><tr><td>#</td><td>Block</td><td></td></tr><tr><td>0</td><td>Sphere</td><td>Note that this is a zero, not an uppercase o.</td></tr><tr><td>|</td><td>Vertical pillar</td><td>Pillars are seven blocks long, and are centered at the point where the symbol occurs.</td></tr><tr><td>_</td><td>Horizontal pillar</td><td></td></tr><tr><td>1-9</td><td>Moving block</td><td>These blocks move up the number of spaces indicated by the number. For example, 777 creates a platform of three blocks that moves up seven squares.</td></tr><tr><td>*</td><td>Clue key (or health star)</td><td>If there’s a clue for the current word, this represents the clue key. Otherwise, it represents a health star.</td></tr><tr><td>+</td><td>Health star</td><td></td></tr><tr><td>Z</td><td>Health question block</td><td></td></tr><tr><td>z</td><td>Hidden health question block</td><td>“Hidden” means there’s no question mark on the block. In other words, it looks like a regular blank block until the player selects it.</td></tr><tr><td>!</td><td>Bomb</td><td></td></tr><tr><td>B</td><td>Bomb question block</td><td></td></tr><tr><td>b</td><td>Hidden bomb question block</td><td></td></tr><tr><td>$</td><td>Jetpack</td><td></td></tr><tr><td>J</td><td>Jetpack question block</td><td></td></tr><tr><td>j</td><td>Hidden jetpack question block</td><td></td></tr><tr><td>&amp;</td><td>Broken jetpack</td><td></td></tr><tr><td>D</td><td>Broken jetpack question block</td><td></td></tr><tr><td>d</td><td>Hidden broken jetpack question block</td><td></td></tr><tr><td>\</td><td>Letter gravity switch</td><td></td></tr><tr><td>H</td><td>Hoverboard question block</td><td>As of v2.6.4, collecting multiple hoverboards now gives you a speed boost.</td></tr><tr><td>h</td><td>Hidden hoverboard question block</td><td></td></tr><tr><td>N</td><td>Number puzzle blocks</td><td></td></tr><tr><td>;</td><td>Juliet</td><td></td></tr><tr><td>,</td><td>Juliet (dying)</td><td></td></tr><tr><td>]</td><td>Square enemy (“Budley”)</td><td></td></tr><tr><td>)</td><td>Round enemy (“Dudley”)</td><td></td></tr><tr><td>}</td><td>Triangular enemy (“Moe”)</td><td>Moe operates in inverted gravity.</td></tr><tr><td>&lt;</td><td>Left arrow</td><td></td></tr><tr><td>&gt;</td><td>Right arrow</td><td></td></tr><tr><td>^</td><td>Up arrow</td><td></td></tr><tr><td>v</td><td>Down arrow</td><td></td></tr><tr><td>T</td><td>Vince’s Throne</td><td>This was added in v2.6.4.</td></tr></tbody></table></figure>
+
+<p><strong>Tip</strong>: Be sure to use spaces to represent empty space, not tabs.</p>
+
+<p><strong>Advanced Tip</strong>: There are a few comment commands you can place in the “Levels” textbox to customize certain aspects of the game when your custom levels are being played.</p>
+
+<p>The following randomly picks a single level for the player to play:</p>
+
+<pre><code>//![PICK_RANDOM_LEVEL]</code></pre>
+
+<p>The following randomly picks the music when loading each level:</p>
+
+<pre><code>//![PLAY_RANDOM_MUSIC]</code></pre>
+
+<p>The following randomly picks between the music for the listed levels when loading each level:</p>
+
+<pre><code>//![PLAY_RANDOM_MUSIC: 1, 5, 6, 10]</code></pre>
+
+<p><strong>Advanced Tip</strong>: The Unity GUI text controls have a limit of around 16k characters each. If your levels are getting truncated, they’re likely exceeding this limit. To work around this, try reducing the amount of trailing whitespace in your levels, which will reduce the overall number of characters.</p>
+
+<p><strong>Advanced Tip</strong>: The lowercase symbols <strong>l</strong> and <strong>r</strong> are used when you want to ensure there’s a section of a level that contains a right letter, but don’t want it to always be in the same location. For example, the simple level we created above could be defined this way:</p>
+
+<pre><code>      @
+  *   %
+  llll rrrr
+
+%%%%%%%%%%%%%</code></pre>
+
+<p>When the level loads, one of the <strong>l</strong> characters is randomly replaced with an <strong>R</strong>, and the rest of the <strong>l</strong>s are replaced with uppercase <strong>L</strong>s. Likewise, one of the <strong>r</strong> characters is randomly replaced with an <strong>R</strong>, and the rest are replaced by <strong>L</strong>s.</p>
+
+<p>This ensures that the player has to traverse both sides of the starting block, since all the right letters won’t randomly end up only on one side or the other.</p>
+
+<h3>Play</h3>
+
+<p>Play saves your edits and starts a new game featuring your custom words and levels. To return to the Level Editor while playing, just press <strong>E</strong>.</p>
+
+<h3>Cancel</h3>
+
+<p>Cancel discards any edits you have made since opening the Level Editor, and returns to the Extras menu.</p>
+
+<h3>Share/Load</h3>
+
+<p>Share generates a compressed text payload containing your custom words and level that you can paste somewhere for safekeeping or share with friends. Load allows you to import such payloads back into the Level Editor.</p>
+
+<h3>Restore Defaults</h3>
+
+<p>This button restores the default words and levels that appear in the Level Editor when the game is first run.</p>
+
+<h3>Edit as Txt Files</h3>
+
+<p>If you don’t like editing your levels using the Unity GUI text controls, this button is for you! Clicking it saves your edits, closes the Level Editor, and opens an OS folder window containing two files: LevelEditorLevels.txt and LevelEditorWords.txt. These files are where the Level Editor saves its content, and you can edit them directly by opening them in your favorite text editor (such as Notepad++). When you want to try your edits, simply save the files, reopen the Level Editor (which should now contain the edits you made), and click Play.</p>
+
+<h3>That’s it!</h3>
+
+<p>I hope you enjoy creating your own levels and sharing them with your friends. Please send any feedback you have to ehren at vonlehecreative dot com.</p>
+
+  </main>
+  <nav class="page-nav" aria-label="Pages">
+    <a href="../">Home</a>
+    <a href="../walkthrough/">Walkthrough</a>
+    <a href="./">How to use the Level Editor</a>
+  </nav>
+</body>
+</html>
